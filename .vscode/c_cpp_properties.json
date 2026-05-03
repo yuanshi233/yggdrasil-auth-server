@@ -1,0 +1,13 @@
+{
+    "configurations": [
+        {
+            "name": "Win64",
+            "compileCommands": "${workspaceFolder}/.vscode/compile_commands.json",
+            "compilerPath": "D:/kaifa/VS2022/VC/Tools/MSVC/14.44.35207/bin/HostX64/x64/cl.exe",
+            "cStandard": "c17",
+            "cppStandard": "c++20",
+            "intelliSenseMode": "windows-msvc-x64"
+        }
+    ],
+    "version": 4
+}
