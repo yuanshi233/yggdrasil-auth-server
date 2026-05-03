@@ -32,7 +32,7 @@ KeyGenerator::KeyGenerator() : rsa_key_(nullptr) {
     
     std::cout << "[DEBUG] RSA key pair generated successfully!" << std::endl;
 
-    // 导出公钥 PEM
+    //导出公钥PEM
     {
         BIO* bio = BIO_new(BIO_s_mem());
         if (!bio) throw std::runtime_error("BIO_new failed");
@@ -47,7 +47,7 @@ KeyGenerator::KeyGenerator() : rsa_key_(nullptr) {
         std::cout << "[DEBUG] Public key exported (PEM, " << len << " bytes)" << std::endl;
     }
 
-    // 导出私钥 PEM
+    //导出私钥PEM
     {
         BIO* bio = BIO_new(BIO_s_mem());
         if (!bio) throw std::runtime_error("BIO_new failed");

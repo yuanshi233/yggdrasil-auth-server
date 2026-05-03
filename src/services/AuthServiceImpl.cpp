@@ -45,7 +45,7 @@ std::optional<RefreshResponse> AuthServiceImpl::refresh(const std::string& acces
                                                         const std::string& clientToken) {
     try {
         Token newToken = tokenManager_->refreshToken(accessToken, clientToken);
-        // 需要查找用户名
+        //需要查找用户名
         std::lock_guard<std::mutex> lock(userMutex_);
         std::string username;
         for (const auto& pair : users_) {
@@ -95,7 +95,7 @@ std::optional<SessionProfile> AuthServiceImpl::hasJoined(const std::string& user
     auto it = users_.find(lower);
     if (it == users_.end()) return std::nullopt;
 
-    // 实际应用中应验证 serverId 与之前 join 时传递的相匹配，此处简化为返回用户
+    //此处简化为返回用户
     SessionProfile profile;
     profile.id = it->second.id;
     profile.name = it->second.username;

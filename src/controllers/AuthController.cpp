@@ -9,7 +9,7 @@ AuthController::AuthController(std::shared_ptr<IAuthService> authService, std::s
 
 void AuthController::registerRoutes(httplib::Server& server) {
 
-    // ===== 简单的请求日志中间件 =====
+    //简单的请求日志中间件
     server.set_logger([](const httplib::Request& req, const httplib::Response& res) {
         auto now = std::chrono::system_clock::now();
         auto time = std::chrono::system_clock::to_time_t(now);
@@ -29,7 +29,7 @@ void AuthController::registerRoutes(httplib::Server& server) {
     });
     
 
-    // ===== Yggdrasil 根路径（元数据）=====
+    // ===== Yggdrasil 根路径 =====
     server.Get("/", [this](const httplib::Request& req, httplib::Response& res) {
     json meta = {
         {"meta", {
@@ -57,13 +57,13 @@ void AuthController::registerRoutes(httplib::Server& server) {
                 resp["accessToken"] = result->accessToken;
                 resp["clientToken"] = result->clientToken;
 
-                // 创建默认角色（用户名即角色名，uuid 用用户 uuid）
+                //创建默认角色（用户名即角色名，uuid 用用户 uuid）
                 json profile = {
                     {"id", result->userId},
                     {"name", result->username}};
 
-                resp["availableProfiles"] = json::array({profile});  // 必须有至少一个角色
-                resp["selectedProfile"] = profile;                   // 默认选中该角色
+                resp["availableProfiles"] = json::array({profile});  
+                resp["selectedProfile"] = profile;                   
 
                 resp["user"] = {
                     {"id", result->userId},
@@ -183,7 +183,7 @@ void AuthController::registerRoutes(httplib::Server& server) {
     // ===== GET /sessionserver/session/minecraft/profile/:uuid =====
     server.Get(R"(/sessionserver/session/minecraft/profile/([a-f0-9]{32}))", [this](const httplib::Request& req, httplib::Response& res) {
         std::string uuid = req.matches[1];
-        // 简化处理：返回固定 profile
+        // 简化处理
         json resp;
         resp["id"] = uuid;
         resp["name"] = "test";
@@ -228,8 +228,6 @@ void AuthController::registerRoutes(httplib::Server& server) {
         }
     });
 
-    // 也兼容旧路径
-    // 兼容旧路径 /api/register
     server.Post("/api/register", [this](const httplib::Request& req, httplib::Response& res) {
         try {
             json body = json::parse(req.body);

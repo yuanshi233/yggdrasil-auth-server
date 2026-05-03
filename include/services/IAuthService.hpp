@@ -7,9 +7,8 @@
 struct AuthResponse {
     std::string accessToken;
     std::string clientToken;
-    std::string userId;       // UUID
+    std::string userId;      
     std::string username;
-    // 可选 availableProfiles，此处省略
 };
 
 struct RefreshResponse {
@@ -22,14 +21,13 @@ struct RefreshResponse {
 struct SessionProfile {
     std::string id;
     std::string name;
-    // properties ...
 };
 
 class IAuthService {
 public:
     virtual ~IAuthService() = default;
 
-    // 认证：返回 AuthResponse；失败返回 nullopt
+    // 认证：返回 AuthResponse
     virtual std::optional<AuthResponse> authenticate(const std::string& username,
                                                      const std::string& password,
                                                      const std::string& clientToken = "") = 0;

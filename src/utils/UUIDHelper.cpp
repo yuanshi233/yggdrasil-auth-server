@@ -25,7 +25,7 @@ std::string UUIDHelper::generateUUID() {
     ss << std::setw(12) << (b & 0xFFFFFFFFFFFF);
 
     std::string uuid = ss.str();
-    // 移除连字符（Yggdrasil 规范为无连字符 UUID 字符串）
+    // 移除连字符
     uuid.erase(std::remove(uuid.begin(), uuid.end(), '-'), uuid.end());
     return uuid;
 }

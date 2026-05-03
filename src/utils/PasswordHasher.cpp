@@ -9,7 +9,7 @@
 #include <cstring>
 
 namespace {
-    // 手动实现 PBKDF2（使用 HMAC‑SHA256），避免依赖已弃用的 PKCS5_PBKDF2_HMAC
+    //实现 PBKDF2
     void pbkdf2_hmac_sha256(const char* pass, size_t passlen,
                             const unsigned char* salt, size_t saltlen,
                             unsigned int iterations,
@@ -20,7 +20,7 @@ namespace {
         size_t bytes_remaining = outlen;
 
         while (bytes_remaining > 0) {
-            // 构造 salt + block (big‑endian)
+            //构造salt + block (big‑endian)
             std::vector<unsigned char> salt_block(saltlen + 4);
             memcpy(salt_block.data(), salt, saltlen);
             salt_block[saltlen + 0] = (block >> 24) & 0xFF;
@@ -28,14 +28,12 @@ namespace {
             salt_block[saltlen + 2] = (block >> 8) & 0xFF;
             salt_block[saltlen + 3] = block & 0xFF;
 
-            // U1 = HMAC-SHA256(pass, salt || block)
             unsigned int len = SHA256_DIGEST_LENGTH;
             HMAC(EVP_sha256(), pass, passlen,
                  salt_block.data(), salt_block.size(),
                  U.data(), &len);
             memcpy(T.data(), U.data(), SHA256_DIGEST_LENGTH);
 
-            // U2 … Uiterations
             for (unsigned int i = 1; i < iterations; ++i) {
                 len = SHA256_DIGEST_LENGTH;
                 HMAC(EVP_sha256(), pass, passlen, U.data(), SHA256_DIGEST_LENGTH, U.data(), &len);

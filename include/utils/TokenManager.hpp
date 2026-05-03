@@ -24,7 +24,7 @@ public:
 private:
     std::string generateRandomHex(int length);
 
-    std::unordered_map<std::string, Token> tokens_; // accessToken -> Token
+    std::unordered_map<std::string, Token> tokens_;
     std::mutex mutex_;
     unsigned expireMinutes_;
     unsigned sessionExpireMinutes_;

@@ -1,5 +1,7 @@
 add_rules("mode.debug", "mode.release")
+
 add_requires("cpp-httplib v0.11.4", "nlohmann_json", "openssl") 
+
 set_config("compile_commands", true)
 
 target("yggdrasil-auth-server")

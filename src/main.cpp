@@ -76,14 +76,14 @@ int main() {
         std::cout << "[STEP 1/4] Key pair generated" << std::endl;
         std::cout << std::endl;
         
-        // 初始化 TokenManager
+        // 初始化TokenManager
         std::cout << "[STEP 2/4] Initializing TokenManager..." << std::endl;
         auto tokenMgr = std::make_unique<TokenManager>(cfg.tokenExpire, cfg.sessionExpire);
         std::cout << "[STEP 2/4] TokenManager initialized (expire: " 
                   << cfg.tokenExpire << " min, session: " << cfg.sessionExpire << " min)" << std::endl;
         std::cout << std::endl;
         
-        // 初始化 Service
+        // 初始化Service
         std::cout << "[STEP 3/4] Initializing AuthService..." << std::endl;
         auto authService = std::make_shared<AuthServiceImpl>(std::move(tokenMgr));
         
@@ -100,7 +100,7 @@ int main() {
         std::cout << "[STEP 3/4]   User UUID: " << defaultUser.id << std::endl;
         std::cout << std::endl;
         
-        // 创建 Controller
+        // 创建Controller
         std::cout << "[STEP 4/4] Starting HTTP server..." << std::endl;
         AuthController controller(authService, pubKey);
         

@@ -53,10 +53,10 @@ Token TokenManager::refreshToken(const std::string& accessToken, const std::stri
     if (it == tokens_.end() || it->second.clientToken != clientToken) {
         throw std::runtime_error("Invalid token or clientToken mismatch");
     }
-    // 删除旧令牌
+    //删除旧令牌
     std::string userId = it->second.userId;
     tokens_.erase(it);
-    // 创建新令牌（保留原 clientToken）
+    //创建新令牌（保留原clientToken）
     Token newToken;
     newToken.accessToken = generateRandomHex(32);
     newToken.clientToken = clientToken;
@@ -86,6 +86,6 @@ void TokenManager::invalidateUser(const std::string& userId) {
 }
 
 bool TokenManager::isSessionValid(const std::string& username, const std::string& serverId) {
-    // 此实现为了简单，假定 session 存在即有效，实际应记录 serverId 并检查时效
-    return true; // 由 AuthServiceImpl 维护
+    //为了简单，假定session存在即有效
+    return true; // 由AuthServiceImpl维护
 }
